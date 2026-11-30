@@ -951,7 +951,9 @@ document.addEventListener("DOMContentLoaded", () => {
           (${p.injury.severity === "grave" ? "OUT" : "DTD"} - ${p.injury.daysRemaining}j)
         </span>`;
 
-        if (p.injury.severity === "grave") {
+        // Un titulaire gravement blessé doit pouvoir être retiré du cinq :
+        // on ne bloque que l'ajout d'un blessé grave, jamais son retrait.
+        if (p.injury.severity === "grave" && !p.starter) {
           checkboxDisabled = "disabled";
         }
       }
